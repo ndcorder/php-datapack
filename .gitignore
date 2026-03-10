@@ -1,0 +1,9 @@
+/vendor/
+/.php-cs-fixer.cache
+/.phpunit.cache/
+/phpstan-baseline.neon
+*.swp
+*.swo
+.DS_Store
+.idea/
+.vscode/
