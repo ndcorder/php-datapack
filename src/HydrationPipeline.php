@@ -63,8 +63,9 @@ class HydrationPipeline
             }
             // Auto-cast enums
             elseif ($prop->isEnum && ! ($value instanceof BackedEnum)) {
-                $cast = new EnumCast($prop->typeName); // @phpstan-ignore argument.type
-                $value = $cast->cast($value, $prop->name, $data);
+                /** @var class-string<BackedEnum> $enumClass */
+                $enumClass = $prop->typeName;
+                $value = (new EnumCast($enumClass))->cast($value, $prop->name, $data);
             }
             // Auto-cast nested Data
             elseif ($prop->isData && is_array($value)) {

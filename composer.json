@@ -3,6 +3,14 @@
     "description": "Framework-agnostic DTOs with hydration, validation, and serialization for PHP 8.2+",
     "type": "library",
     "license": "MIT",
+    "keywords": ["dto", "data-transfer-object", "hydration", "serialization", "validation", "php8"],
+    "homepage": "https://github.com/kexxt/datapack",
+    "authors": [
+        {
+            "name": "kexxt",
+            "role": "Developer"
+        }
+    ],
     "minimum-stability": "stable",
     "prefer-stable": true,
     "require": {
