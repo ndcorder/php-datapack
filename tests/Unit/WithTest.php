@@ -21,3 +21,8 @@ test('with() preserves other properties', function () {
     expect($modified->name)->toBe('Alice')
         ->and($modified->age)->toBe(31);
 });
+
+test('with() throws on invalid property name', function () {
+    $data = SimpleData::from(['name' => 'Alice', 'age' => 30]);
+    $data->with('nonExistent', 'value');
+})->throws(InvalidArgumentException::class, "Property 'nonExistent' does not exist");

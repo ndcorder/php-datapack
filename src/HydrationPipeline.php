@@ -25,6 +25,8 @@ class HydrationPipeline
                     $args[$prop->name] = $prop->default;
                 } elseif ($prop->isNullable) {
                     $args[$prop->name] = null;
+                } else {
+                    throw HydrationException::missingProperty($class, $prop->name);
                 }
                 continue;
             }
@@ -47,9 +49,12 @@ class HydrationPipeline
 
             $value = $data[$key];
 
-            if ($value === null && $prop->isNullable) {
-                $args[$prop->name] = null;
-                continue;
+            if ($value === null) {
+                if ($prop->isNullable) {
+                    $args[$prop->name] = null;
+                    continue;
+                }
+                throw HydrationException::invalidType($class, $prop->name, $prop->typeName ?? 'non-null', 'null');
             }
 
             // Apply explicit cast

@@ -72,3 +72,13 @@ test('EnumCast throws on invalid input type', function () {
     $cast = new EnumCast(Role::class);
     $cast->cast([], 'role');
 })->throws(CastException::class);
+
+test('CastWith attribute applies custom caster during hydration', function () {
+    $data = \Kexxt\Datapack\Tests\Fixtures\CastWithData::from([
+        'title' => 'hello world',
+        'body' => 'some content',
+    ]);
+
+    expect($data->title)->toBe('HELLO WORLD')
+        ->and($data->body)->toBe('some content');
+});

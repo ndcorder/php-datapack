@@ -13,8 +13,7 @@ abstract class Data implements JsonSerializable
 {
     /**
      * Create an instance from an array, JSON string, or object.
-     */
-    /**
+     *
      * @param array<string, mixed>|string|object $input
      */
     public static function from(array|string|object $input): static
@@ -74,6 +73,11 @@ abstract class Data implements JsonSerializable
      */
     public function with(string $property, mixed $value): static
     {
+        $metadata = DataMetadata::for(static::class);
+        if (! isset($metadata->properties[$property])) {
+            throw new \InvalidArgumentException("Property '{$property}' does not exist on " . static::class);
+        }
+
         $data = $this->toRawArray();
         $data[$property] = $value;
         return static::from($data);
@@ -128,9 +132,6 @@ abstract class Data implements JsonSerializable
         return $result;
     }
 
-    /**
-     * @return array<string, mixed>
-     */
     /**
      * @param array<string, mixed>|string|object $input
      * @return array<string, mixed>

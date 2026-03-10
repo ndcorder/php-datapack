@@ -123,3 +123,7 @@ test('passes through already-constructed nested Data', function () {
 
     expect($data->address)->toBe($address);
 });
+
+test('throws on null for non-nullable property', function () {
+    SimpleData::from(['name' => null, 'age' => 30]);
+})->throws(HydrationException::class, 'expects string, got null');
