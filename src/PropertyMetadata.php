@@ -103,7 +103,8 @@ class PropertyMetadata
         foreach ($attrs as $attr) {
             if ($attr->getName() === $class) {
                 $instance = $attr->newInstance();
-                return $instance->{$arg}; // @phpstan-ignore property.dynamicName
+                /** @var string */
+                return $instance->{$arg};
             }
         }
         return null;

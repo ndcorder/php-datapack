@@ -14,6 +14,9 @@ abstract class Data implements JsonSerializable
     /**
      * Create an instance from an array, JSON string, or object.
      */
+    /**
+     * @param array<string, mixed>|string|object $input
+     */
     public static function from(array|string|object $input): static
     {
         $data = self::normalizeInput($input);
@@ -128,6 +131,10 @@ abstract class Data implements JsonSerializable
     /**
      * @return array<string, mixed>
      */
+    /**
+     * @param array<string, mixed>|string|object $input
+     * @return array<string, mixed>
+     */
     private static function normalizeInput(array|string|object $input): array
     {
         if (is_array($input)) {
@@ -152,9 +159,11 @@ abstract class Data implements JsonSerializable
             return $input->toArray();
         }
 
-        if (method_exists($input, 'getQueryParams')) {
+        if (method_exists($input, 'getQueryParams') && method_exists($input, 'getParsedBody')) {
             // PSR-7 ServerRequestInterface - merge query and parsed body
+            /** @var array<string, mixed> $data */
             $data = $input->getQueryParams();
+            /** @var array<string, mixed>|object|null $body */
             $body = $input->getParsedBody();
             if (is_array($body)) {
                 $data = array_merge($data, $body);

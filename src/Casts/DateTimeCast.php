@@ -16,6 +16,9 @@ class DateTimeCast implements CastInterface
         private readonly ?string $timezone = null,
     ) {}
 
+    /**
+     * @param array<string, mixed> $context
+     */
     public function cast(mixed $value, string $propertyName, array $context = []): DateTimeImmutable
     {
         if ($value instanceof DateTimeImmutable) {

@@ -28,10 +28,10 @@ class DataCollection implements Countable, IteratorAggregate, JsonSerializable
         private readonly string $dataClass,
         array $items = [],
     ) {
-        $this->items = array_values(array_map(
+        $this->items = array_map(
             fn(array|Data $item): Data => $item instanceof Data ? $item : $this->dataClass::from($item),
             $items,
-        ));
+        );
     }
 
     /**

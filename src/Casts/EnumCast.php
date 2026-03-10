@@ -17,6 +17,9 @@ class EnumCast implements CastInterface
         private readonly string $enumClass,
     ) {}
 
+    /**
+     * @param array<string, mixed> $context
+     */
     public function cast(mixed $value, string $propertyName, array $context = []): BackedEnum
     {
         if ($value instanceof $this->enumClass) {

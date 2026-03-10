@@ -7,7 +7,7 @@ namespace Kexxt\Datapack\Attributes;
 use Attribute;
 use Kexxt\Datapack\Contracts\CastInterface;
 
-#[Attribute(Attribute::TARGET_PROPERTY)]
+#[Attribute(Attribute::TARGET_PROPERTY | Attribute::TARGET_PARAMETER)]
 class CastWith
 {
     /**
