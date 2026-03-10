@@ -8,7 +8,7 @@ use Kexxt\Datapack\Exceptions\ValidationException;
 use Kexxt\Datapack\Tests\Fixtures\SimpleData;
 
 test('validate returns errors from validator', function () {
-    $validator = new class () implements ValidatorInterface {
+    $validator = new class implements ValidatorInterface {
         public function validate(Data $data): array
         {
             return ['name' => ['Name is required']];
@@ -22,7 +22,7 @@ test('validate returns errors from validator', function () {
 });
 
 test('validate returns empty array when valid', function () {
-    $validator = new class () implements ValidatorInterface {
+    $validator = new class implements ValidatorInterface {
         public function validate(Data $data): array
         {
             return [];
@@ -36,7 +36,7 @@ test('validate returns empty array when valid', function () {
 });
 
 test('validateOrFail throws ValidationException', function () {
-    $validator = new class () implements ValidatorInterface {
+    $validator = new class implements ValidatorInterface {
         public function validate(Data $data): array
         {
             return ['name' => ['Name is required']];
@@ -48,7 +48,7 @@ test('validateOrFail throws ValidationException', function () {
 })->throws(ValidationException::class);
 
 test('validateOrFail returns self when valid', function () {
-    $validator = new class () implements ValidatorInterface {
+    $validator = new class implements ValidatorInterface {
         public function validate(Data $data): array
         {
             return [];
@@ -62,7 +62,7 @@ test('validateOrFail returns self when valid', function () {
 });
 
 test('ValidationException contains errors', function () {
-    $validator = new class () implements ValidatorInterface {
+    $validator = new class implements ValidatorInterface {
         public function validate(Data $data): array
         {
             return [
