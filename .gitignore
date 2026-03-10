@@ -1,6 +1,7 @@
 /vendor/
 /.php-cs-fixer.cache
 /.phpunit.cache/
+/.phpstan-cache/
 /phpstan-baseline.neon
 *.swp
 *.swo
